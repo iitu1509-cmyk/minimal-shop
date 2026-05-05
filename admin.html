@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="sidebar">
+            <h3>Меню</h3>
+            <button onclick="showTab('products')">➕ Товары</button>
+            <button onclick="showTab('orders')">📦 Заказы</button>
+            <button onclick="showTab('stock')">📊 Склад</button>
+        </div>
+        <div class="admin-main">
+            <div id="productsTab">
+                <h2>Добавить товар</h2>
+                <input type="text" id="name" placeholder="Название">
+                <select id="category"><option>Одежда</option><option>Косметика</option><option>Аксессуары</option></select>
+                <input type="number" id="price" placeholder="Цена">
+                <input type="text" id="size" placeholder="Размер">
+                <input type="number" id="quantity" placeholder="Количество">
+                <input type="number" id="discount" placeholder="Скидка %">
+                <textarea id="desc" placeholder="Описание"></textarea>
+                <input type="text" id="image" placeholder="URL картинки">
+                <button onclick="addProduct()">➕ Добавить</button>
+            </div>
+            <div id="ordersTab" style="display:none;"><h2>Заказы</h2><div id="ordersList"></div></div>
+            <div id="stockTab" style="display:none;"><h2>Склад</h2><div id="stockList"></div></div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

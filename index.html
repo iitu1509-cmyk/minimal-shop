@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinimalShop | Одежда & Косметика</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">MINIMAL<span>SHOP</span></a>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="#clothes">Одежда</a>
+                <a href="#beauty">Косметика</a>
+                <a href="#accessories">Аксессуары</a>
+                <a href="#reviews">Отзывы</a>
+            </div>
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+                <button class="user-btn" onclick="window.location.href='cabinet.html'">👤</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Минимализм<br>в каждой детали</h1>
+            <p>Одежда, косметика и аксессуары для тех, кто ценит качество</p>
+            <button class="btn-primary" onclick="scrollToProducts()">Смотреть новинки</button>
+        </div>
+    </section>
+
+    <!-- Тренды -->
+    <section class="trending">
+        <div class="container">
+            <h2 class="section-title">🔥 Тренды сезона</h2>
+            <div class="trending-grid" id="trendingGrid"></div>
+        </div>
+    </section>
+
+    <!-- Скидки -->
+    <section class="hot-deals">
+        <div class="container">
+            <h2 class="section-title">⚡ Скидки месяца</h2>
+            <div class="deals-grid" id="dealsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Одежда -->
+    <section id="clothes" class="products-section">
+        <div class="container">
+            <h2 class="section-title">👕 Одежда</h2>
+            <div class="products-grid" id="clothesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Косметика -->
+    <section id="beauty" class="products-section">
+        <div class="container">
+            <h2 class="section-title">💄 Косметика</h2>
+            <div class="products-grid" id="beautyGrid"></div>
+        </div>
+    </section>
+
+    <!-- Аксессуары -->
+    <section id="accessories" class="products-section">
+        <div class="container">
+            <h2 class="section-title">👜 Аксессуары</h2>
+            <div class="products-grid" id="accessoriesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">📝 Отзывы клиентов</h2>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+            <button class="btn-secondary" onclick="openReviewModal()">Оставить отзыв</button>
+        </div>
+    </section>
+
+    <!-- Модальное окно товара -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Корзина -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <span class="close">&times;</span>
+            <h2>🛒 Корзина</h2>
+            <div id="cartContent"></div>
+            <div id="deliveryForm" style="display:none;">
+                <h3>📦 Детали доставки</h3>
+                <input type="text" id="deliveryName" placeholder="Ваше имя">
+                <input type="text" id="deliveryPhone" placeholder="Телефон">
+                <input type="text" id="deliveryAddress" placeholder="Адрес доставки">
+                <select id="deliveryCity">
+                    <option>Алматы</option>
+                    <option>Астана</option>
+                    <option>Шымкент</option>
+                    <option>Караганда</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="sendOrderToTelegram()">📨 Отправить заказ продавцу</button>
+        </div>
+    </div>
+
+    <!-- Отзывы модалка -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <h3>✍️ Ваш отзыв</h3>
+            <select id="reviewProduct"></select>
+            <div class="rating" id="ratingStars">⭐⭐⭐⭐⭐</div>
+            <textarea id="reviewText" placeholder="Напишите ваш отзыв..."></textarea>
+            <button onclick="submitReview()">Отправить отзыв</button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script src="chat-widget.js"></script>
+</body>
+</html>
