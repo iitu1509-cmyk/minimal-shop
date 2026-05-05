@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    
     <div class="admin-container">
         <div class="sidebar">
             <h3>Меню</h3>
@@ -34,5 +35,63 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
     <script src="firebase-config.js"></script>
     <script src="admin.js"></script>
+    <!-- Безопасная форма создания администратора -->
+<div id="safeAdminSetup" style="margin-top: 2rem; padding: 1rem; background: #f0f7ff; border-radius: 8px;">
+    <h3>🔐 Первичная настройка (только для владельца)</h3>
+    <p>Создайте аккаунт администратора:</p>
+    <input type="email" id="adminEmail" placeholder="Email администратора">
+    <input type="password" id="adminPassword" placeholder="Пароль">
+    <button onclick="createAdminSafe()" style="background: #2e7d32;">Создать администратора</button>
+    <div id="adminResult"></div>
+</div>
+
+<script>
+async function createAdminSafe() {
+    const email = document.getElementById('adminEmail').value;
+    const password = document.getElementById('adminPassword').value;
+    const result = document.getElementById('adminResult');
+    
+    if(!email || !password) {
+        result.innerHTML = '❌ Заполните email и пароль';
+        result.style.color = 'red';
+        return;
+    }
+    
+    if(password.length < 6) {
+        result.innerHTML = '❌ Пароль должен быть не менее 6 символов';
+        result.style.color = 'red';
+        return;
+    }
+    
+    try {
+        // Создаём пользователя
+        const userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+        
+        // Добавляем в коллекцию сотрудников
+        await firebase.firestore().collection('employees').add({
+            email: email,
+            role: 'admin',
+            createdAt: new Date()
+        });
+        
+        result.innerHTML = '✅ Администратор успешно создан! Теперь вы можете войти.';
+        result.style.color = 'green';
+        
+        // Скрываем форму через 2 секунды
+        setTimeout(() => {
+            document.getElementById('safeAdminSetup').style.display = 'none';
+            location.reload();
+        }, 2000);
+        
+    } catch(error) {
+        if(error.code === 'auth/email-already-in-use') {
+            result.innerHTML = '⚠️ Этот email уже используется. Попробуйте войти.';
+        } else {
+            result.innerHTML = '❌ Ошибка: ' + error.message;
+        }
+        result.style.color = 'red';
+    }
+}
+</script>
 </body>
 </html>
